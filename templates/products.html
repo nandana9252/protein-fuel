@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Products</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🏠 Protein Fuel
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+    </nav>
+
+</header>
+
+<div class="products">
+
+{% for salad in salads %}
+
+<div class="card">
+
+    <img src="{{ salad.image }}">
+
+    <div class="card-content">
+
+        <h2>{{ salad.name }}</h2>
+
+        <div class="price">
+            ₹{{ salad.price }}
+        </div>
+
+        <a href="/checkout/{{ salad.id }}"
+        class="btn">
+            Buy Now
+        </a>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

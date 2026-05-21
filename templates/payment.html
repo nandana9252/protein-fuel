@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Payment</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🏠 Protein Fuel
+    </div>
+
+</header>
+
+<div class="form-container">
+
+    <h2>Payment Page</h2>
+
+    <p><strong>Name:</strong> {{ name }}</p>
+
+    <p><strong>Address:</strong> {{ address }}</p>
+
+    <p><strong>Item:</strong> {{ salad_name }}</p>
+
+    <p><strong>Total:</strong> ₹{{ price }}</p>
+
+    <br>
+
+    <form action="/success">
+
+        <input type="text"
+        placeholder="Card Number"
+        required>
+
+        <input type="text"
+        placeholder="Card Holder Name"
+        required>
+
+        <input type="text"
+        placeholder="CVV"
+        required>
+
+        <button type="submit">
+            Pay Now
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

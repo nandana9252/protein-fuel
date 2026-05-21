@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        🏠 Protein Fuel
+    </div>
+
+</header>
+
+<div class="form-container">
+
+    <h2>Checkout</h2>
+
+    <form action="/payment" method="POST">
+
+        <input type="hidden"
+        name="salad_name"
+        value="{{ salad.name }}">
+
+        <input type="hidden"
+        name="price"
+        value="{{ salad.price }}">
+
+        <input type="text"
+        name="name"
+        placeholder="Enter Your Name"
+        required>
+
+        <textarea
+        name="address"
+        placeholder="Enter Address"
+        required></textarea>
+
+        <input type="text"
+        value="{{ salad.name }}"
+        readonly>
+
+        <input type="text"
+        value="₹{{ salad.price }}"
+        readonly>
+
+        <button type="submit">
+            Proceed To Payment
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
